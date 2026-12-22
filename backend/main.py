@@ -4,11 +4,11 @@ from fastapi import FastAPI
 
 app = FastAPI(title="AI-Devops-commads assistant")
 
-class prompt(BaseModel):
-    ask : str
+class input(BaseModel):
+    prompt : str
 
 @app.post("/ask")
-def asking_question(ask : prompt ):
+def asking_question(ask : input):
     prompt = ask.prompt
     result = model_interaction(prompt)
     print(result.explain)
